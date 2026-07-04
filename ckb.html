@@ -3,17 +3,17 @@
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="theme-color" content="#241812">
+    <meta name="theme-color" content="#1b120b">
     <title>Choman Coffee · لیست</title>
     <meta name="description" content="Choman Coffee — لیست">
     <link rel="icon" href="assets/7aeba136154ed2c182923f6365d104ff.jpg">    <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&family=Inter:wght@400;500;600;700&family=Playfair+Display:wght@600;700;800&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
     <style>
         :root {
-            --bg:#efe7da; --card:#fffdfa; --ink:#2a1c12; --muted:#9a8775;
-            --amber:#b45309; --amber-d:#7c3a08; --line:rgba(80,50,20,.10);
-            --shadow:0 10px 30px rgba(70,40,15,.10);
+            --bg:#1b120b; --card:#2a1d13; --ink:#f3ead9; --muted:#b9a58c;
+            --amber:#d99a52; --amber-d:#e8b975; --line:rgba(233,201,158,.14);
+            --shadow:0 10px 30px rgba(0,0,0,.35);
             --serif:"Cairo",serif;
             --sans:"Cairo",ui-sans-serif,system-ui,sans-serif;
         }
@@ -22,39 +22,45 @@
         body {
             margin:0; color:var(--ink); font-family:var(--sans); -webkit-font-smoothing:antialiased;
             background:
-                radial-gradient(900px 500px at 50% -10%, rgba(180,83,9,.10), transparent 60%),
-                linear-gradient(180deg,#f5efe5,#e7dac6);
-            background-attachment:fixed; min-height:100vh;
+                radial-gradient(900px 500px at 50% -10%, rgba(217,154,82,.14), transparent 60%),
+                linear-gradient(180deg,#20150d,#140d08);
+            min-height:100vh;
         }
         .wrap { max-width:920px; margin:0 auto; padding:0 18px 88px; }
 
         /* Hero */
         .hero { text-align:center; padding:48px 16px 10px; }
+        .seal { position:relative; width:140px; height:140px; margin:0 auto 16px; }
+        .seal-ring { position:absolute; inset:0; width:100%; height:100%; animation:spin 26s linear infinite; }
+        .seal-ring text { font-size:8.5px; letter-spacing:3px; fill:var(--amber); font-family:var(--sans); font-weight:700; }
+        @keyframes spin { to { transform:rotate(360deg); } }
+        @media (prefers-reduced-motion:reduce) { .seal-ring { animation:none; } }
         .hero .logo, .hero .logo-ph {
-            width:104px; height:104px; margin:0 auto 16px; border-radius:50%;
-            box-shadow:var(--shadow); border:5px solid #fff; background:#fff; object-fit:cover;
+            position:absolute; top:50%; left:50%; transform:translate(-50%,-50%);
+            width:96px; height:96px; border-radius:50%;
+            box-shadow:var(--shadow); border:3px solid var(--card); background:var(--card); object-fit:cover;
         }
-        .hero .logo-ph { display:flex; align-items:center; justify-content:center; font-size:44px;
-            background:linear-gradient(135deg,#fdf6ec,#f0dcc0); }
-        .hero h1 { margin:0; font-family:var(--serif); font-size:38px; font-weight:800; letter-spacing:-.01em; }
+        .hero .logo-ph { display:flex; align-items:center; justify-content:center; font-size:40px;
+            background:linear-gradient(135deg,#332315,#241810); }
+        .hero h1 { margin:0; font-family:var(--serif); font-size:38px; font-weight:800; letter-spacing:-.01em; color:var(--ink); }
         .hero .addr { color:var(--muted); margin-top:6px; font-size:14px; }
         .hero .rule { width:54px; height:3px; margin:16px auto 0; border-radius:3px;
-            background:linear-gradient(90deg,var(--amber),#e0a566); }
+            background:linear-gradient(90deg,var(--amber),var(--amber-d)); }
 
         .langs { display:flex; justify-content:center; gap:7px; margin-top:18px; }
         .langs a { text-decoration:none; font-size:13px; font-weight:700; padding:7px 16px; border-radius:999px;
             border:1px solid var(--line); color:var(--muted); background:var(--card); transition:.15s; }
-        .langs a.active { background:var(--ink); border-color:var(--ink); color:#fff; box-shadow:0 4px 14px rgba(40,25,15,.25); }
+        .langs a.active { background:var(--amber); border-color:var(--amber); color:#1b120b; box-shadow:0 4px 14px rgba(217,154,82,.25); }
 
         /* Sticky category nav */
         .catnav { position:sticky; top:0; z-index:20; margin:26px -18px 0; padding:12px 18px;
             display:flex; gap:8px; overflow-x:auto; scrollbar-width:none;
-            background:rgba(241,233,221,.85); backdrop-filter:blur(12px); border-bottom:1px solid var(--line); }
+            background:rgba(21,14,9,.97); border-bottom:1px solid var(--line); }
         .catnav::-webkit-scrollbar { display:none; }
         .catnav a { flex:0 0 auto; text-decoration:none; font-size:13px; font-weight:700; white-space:nowrap;
             padding:8px 16px; border-radius:999px; color:var(--ink); background:var(--card);
             border:1px solid var(--line); transition:.15s; }
-        .catnav a.active { background:var(--amber); color:#fff; border-color:var(--amber); }
+        .catnav a.active { background:var(--amber); color:#1b120b; border-color:var(--amber); }
 
         /* Sections + cards */
         .cat { margin-top:38px; scroll-margin-top:88px; }
@@ -65,14 +71,14 @@
         @media (min-width:560px){ .grid { grid-template-columns:repeat(3,1fr); } }
         @media (min-width:820px){ .grid { grid-template-columns:repeat(4,1fr); gap:16px; } }
         .card { background:var(--card); border:1px solid var(--line); border-radius:16px; overflow:hidden;
-            box-shadow:var(--shadow); transition:transform .18s, box-shadow .18s; }
-        .card:hover { transform:translateY(-3px); box-shadow:0 16px 36px rgba(70,40,15,.16); }
-        .card .ph-img, .card img.cover { width:100%; aspect-ratio:1/1; object-fit:cover; object-position:center; display:block; background:linear-gradient(135deg,#fdf6ec,#f0dcc0); }
+            box-shadow:var(--shadow); transition:transform .18s, box-shadow .18s, border-color .18s; border-top:2px solid transparent; }
+        .card:hover { transform:translateY(-3px); box-shadow:0 16px 36px rgba(0,0,0,.45); border-top-color:var(--amber); }
+        .card .ph-img, .card img.cover { width:100%; aspect-ratio:1/1; object-fit:cover; object-position:center; display:block; background:linear-gradient(135deg,#332315,#241810); }
         .card .ph-img { display:flex; align-items:center; justify-content:center; font-size:34px; opacity:.5; }
         .card .body { display:flex; flex-direction:column; align-items:flex-start; gap:5px; padding:9px 11px; }
         .card .nm { font-weight:700; font-size:14px; line-height:1.25; }
         .price { font-weight:800; font-size:13px; color:var(--amber); white-space:nowrap; font-variant-numeric:tabular-nums;
-            background:rgba(180,83,9,.09); padding:4px 10px; border-radius:999px; }
+            background:rgba(217,154,82,.12); border:1px solid rgba(217,154,82,.28); padding:3px 10px; border-radius:999px; }
 
         footer { text-align:center; color:var(--muted); font-size:12px; margin-top:54px; }
     </style>
@@ -80,7 +86,13 @@
 <body>
     <div class="wrap">
         <header class="hero">
-                            <img class="logo" src="assets/7aeba136154ed2c182923f6365d104ff.jpg" alt="Choman Coffee">
+            <div class="seal">
+                <svg class="seal-ring" viewBox="0 0 140 140" aria-hidden="true">
+                    <path id="ringPathCkb" fill="none" d="M70,70 m-58,0 a58,58 0 1,1 116,0 a58,58 0 1,1 -116,0"></path>
+                    <text><textPath href="#ringPathCkb" startOffset="0%">سلێمانی  ·  هەموو ڕۆژێک برژاوی تازە  ·  Choman Coffee  ·  </textPath></text>
+                </svg>
+                <img class="logo" src="assets/7aeba136154ed2c182923f6365d104ff.jpg" alt="Choman Coffee">
+            </div>
                         <h1>Choman Coffee</h1>
             <div class="addr">Sulaymaniyah</div>            <div class="rule"></div>
 
@@ -118,7 +130,7 @@
                                                             <img class="cover" src="assets/8555ae2ded7e7cdf0fc7bb07917b7372.jpg" alt="Lungo" loading="lazy">
                                                         <div class="body">
                                 <span class="nm">لۆنگۆ</span>
-                                <span class="price" dir="ltr">1,500 IQD</span>
+                                <span class="price" dir="ltr">2,000 IQD</span>
                             </div>
                         </article>
                                                                     <article class="card">
@@ -302,7 +314,7 @@
                     if (e.isIntersecting) {
                         links.forEach(function (a) { a.classList.remove('active'); });
                         var a = byId[e.target.id];
-                        if (a) { a.classList.add('active'); a.scrollIntoView({ block:'nearest', inline:'center', behavior:'smooth' }); }
+                        if (a) { a.classList.add('active'); }
                     }
                 });
             }, { rootMargin:'-45% 0px -50% 0px' });
